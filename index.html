@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Clare 🤍</title>
+
+<style>
+#headerTitle{
+    position:fixed;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:12px;
+    z-index:999;
+    transition:0.3s;
+}
+
+/* warna default (home = hitam background) */
+.dark-mode{
+    color:white;
+}
+
+/* halaman putih */
+.light-mode{
+    color:black;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:white;color:#333;}
+
+/* INTRO */
+#intro{
+    position:fixed;inset:0;background:black;color:white;
+    display:flex;justify-content:center;align-items:center;
+    z-index:9999;
+}
+#intro h1{animation:fade 2s;}
+@keyframes fade{from{opacity:0;}to{opacity:1;}}
+.hide{opacity:0;transition:1s;pointer-events:none;}
+
+/* NAV */
+nav{text-align:center;padding:20px;}
+nav h1{color:#a8d8ff;}
+
+.menu{text-align:center;margin-bottom:20px;}
+.menu button{
+    margin:5px;padding:10px 15px;border:none;
+    border-radius:10px;background:#e6f4ff;cursor:pointer;
+}
+
+/* PAGE SYSTEM */
+.page{
+    display:none;
+    opacity:0;
+    transition:0.3s;
+    min-height:100vh;
+}
+.page.active{
+    display:block;
+    opacity:1;
+}
+
+/* HERO */
+.top{
+    background:black;color:white;padding:100px 20px;
+    text-align:center;position:relative;overflow:hidden;
+}
+.hearts{position:absolute;inset:0;}
+.heart{
+    position:absolute;bottom:-20px;
+    animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+    to{transform:translateY(-120vh);opacity:0;}
+}
+.top *:not(.hearts){position:relative;z-index:2;}
+
+/* TOPBAR KECIL */
+.topbar{
+    position:absolute;
+    top:10px;
+    width:100%;
+    text-align:center;
+    z-index:3;
+}
+.topbar h1{
+    color:white;
+    font-size:14px;
+    opacity:0.8;
+}
+
+/* MENU BAWAH */
+.bottom-menu{
+    position:fixed;
+    bottom:10px;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(255,255,255,0.9);
+    padding:10px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    z-index:999;
+}
+.bottom-menu button{
+    margin:5px;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#e6f4ff;
+}
+
+/* HERO FULL ATAS */
+.top{
+    min-height:100vh;
+    padding:120px 20px;
+}
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    padding-bottom:80px; /* biar ga ketutup navbar */
+}
+
+/* HERO FULL */
+.top{
+    background:black;
+    color:white;
+    text-align:center;
+    padding:120px 20px 80px;
+    position:relative;
+    overflow:hidden;
+}
+
+/* TITLE ATAS */
+.top small{
+    position:absolute;
+    top:15px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:12px;
+    opacity:0.7;
+}
+
+/* BACKGROUND FOTO */
+.bg-img{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%) rotate(-15deg);
+    opacity:0.2;
+    width:120px;
+}
+
+.left-img{left:10px;}
+.right-img{right:10px; transform:translateY(-50%) rotate(15deg);}
+
+/* HEART */
+.hearts{
+    position:absolute;
+    inset:0;
+}
+.heart{
+    position:absolute;
+    bottom:-20px;
+    animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+    to{transform:translateY(-120vh);opacity:0;}
+}
+
+/* TEXT */
+.main-title{
+    font-size:clamp(30px,6vw,60px);
+}
+.sub-text{
+    opacity:0.8;
+}
+
+/* LIST SECTION */
+.middle{
+    padding:40px 20px;
+    text-align:left;
+}
+.middle ol{
+    max-width:400px;
+    margin:auto;
+}
+.middle li{
+    margin:10px 0;
+}
+
+/* BUTTON */
+.section{
+    text-align:center;
+    padding:40px;
+}
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    margin:10px;
+}
+.stay{background:#cce9ff;}
+.leave{background:#eee;}
+
+/* NAVBAR BAWAH */
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:white;
+    display:flex;
+    justify-content:space-around;
+    padding:10px 0;
+    box-shadow:0 -2px 10px rgba(0,0,0,0.1);
+}
+
+.bottom-nav button{
+    background:none;
+}
+
+/* MUSIC BTN */
+.music-btn{
+    position:fixed;
+    right:10px;
+    bottom:70px;
+    background:#cce9ff;
+    border-radius:10px;
+    padding:10px;
+}
+
+/* POPUP */
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.popup{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    text-align:center;
+    animation:pop 0.3s;
+}
+@keyframes pop{
+    from{transform:scale(0.5);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+/* BACKGROUND FOTO */
+.top::before,
+.top::after{
+    content:"";
+    position:absolute;
+    width:200px;
+    height:300px;
+    background:black;
+    opacity:0.2;
+    border-radius:20px;
+}
+
+.top::before{
+    left:20px;
+    top:50px;
+    transform:rotate(-15deg);
+}
+
+.top::after{
+    right:20px;
+    bottom:50px;
+    transform:rotate(15deg);
+}
+
+/* LIST NUMBER */
+.number-text{
+    text-align:left;
+    max-width:500px;
+    margin:auto;
+    line-height:1.8;
+    font-size:16px;
+}
+
+.main-title{font-size:clamp(30px,6vw,60px);}
+.sub-text{opacity:0.8;}
+
+/* TEXT */
+.middle{padding:100px 20px;text-align:center;}
+
+.middle{
+    padding:40px 20px;
+    max-width:500px;
+    margin:auto;
+    text-align:left;
+}
+
+.point{
+    margin-bottom:20px;
+}
+
+.point b{
+    display:block;
+    margin-bottom:5px;
+}
+
+.point ol{
+    margin-left:20px;
+}
+/* FOTO BACKGROUND */
+.bg-photo{
+    position:absolute;
+    width:120px;
+    opacity:0.15;
+    top:20%;
+}
+
+.bg-photo.left{
+    left:10px;
+    transform:rotate(-20deg);
+}
+
+.bg-photo.right{
+    right:10px;
+    transform:rotate(20deg);
+}
+
+/* TEXT KIRI + RAPI */
+.reason-box{
+    text-align:left;
+    max-width:500px;
+    margin:auto;
+    font-size:14px;
+}
+
+.reason-box ol{
+    padding-left:20px;
+}
+/* SECTION */
+.section{
+    padding:60px 20px;background:#f5f5f5;text-align:center;
+}
+
+/* BUTTON */
+button{
+    padding:12px 20px;border:none;border-radius:10px;
+    margin:10px;cursor:pointer;
+}
+.stay{background:#cce9ff;}
+.leave{background:#eee;}
+button:hover{transform:scale(1.05);}
+
+/* POPUP */
+.overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,0.4);
+    display:flex;justify-content:center;align-items:center;
+    z-index:999;
+}
+.popup{
+    background:white;padding:20px;border-radius:20px;
+    text-align:center;max-width:300px;position:relative;
+    animation:popupIn 0.4s ease;
+}
+@keyframes popupIn{
+    0%{transform:scale(0.5);opacity:0;}
+    60%{transform:scale(1.1);}
+    100%{transform:scale(1);opacity:1;}
+}
+.close-btn{
+    position:absolute;top:10px;right:15px;cursor:pointer;
+}
+
+/* BUBBLE */
+.bubble{
+    position:fixed;bottom:-20px;border-radius:50%;
+    background:rgba(255,255,255,0.5);
+    animation:floatBubble linear forwards;
+}
+@keyframes floatBubble{
+    to{transform:translateY(-120vh);opacity:0;}
+}
+
+/* GAME */
+.game-box{
+    position:relative;height:250px;background:#fff;
+    border-radius:15px;margin:20px 0;overflow:hidden;
+}
+.love{position:absolute;cursor:pointer;}
+.img-btn{font-size:30px;margin:10px;cursor:pointer;}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    padding:10px;
+}
+
+.card{
+    background:#e6f4ff;
+    height:60px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    border-radius:10px;
+    cursor:pointer;
+    transform:rotateY(0);
+    transition:0.4s;
+}
+
+.card.flip{
+    background:white;
+    transform:rotateY(180deg);
+}
+
+.section, .middle{
+    animation:fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+#wishInput{
+    width:100%;
+    padding:15px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    outline:none;
+    margin-bottom:15px;
+    font-size:16px;
+    resize:none;
+}
+.wish-extra{
+    margin-top:25px;
+    font-size:14px;
+    opacity:0.6;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+<div id="headerTitle">For Clare Evangeline 🤍</div>
+
+<!-- INTRO -->
+<div id="intro">
+    <h1>Haiii Claree🤍</h1>
+</div>
+
+<audio id="music" loop>
+    <source src="dontlookbackinanger.mp3">
+</audio>
+
+<nav class="topbar">
+    <h1>For Clare Evangeline</h1>
+</nav>
+
+<div id="home" class="page active">
+  
+<div class="top">
+    <small></small>
+
+    <!-- FOTO -->
+    <img src="clare.jpg" class="bg-img left-img">
+    <img src="clare1.jpg" class="bg-img right-img">
+
+    <div class="hearts"></div>
+
+    <div class="main-title">Happy Birthday Clareee</div>
+    <div class="sub-text">🤍 Semogaa panjang umurr dan diberikan keselamatan selaluuu🤍</div>
+</div>
+
+<div class="middle">
+<p style="opacity:0.7;font-size:14px;">
+🎂 menuju hari spesial kamu 19 januari 2027
+</p>
+<div style="margin-bottom:20px;">
+    <p style="opacity:0.7;font-size:14px;">⏳ hitung mundur ultahmuu<p>
+    <h2 id="countdown"></h2>
+</div>
+<div class="point">
+<b>a. alasan aku buatin ini ke kamu 🤍</b>
+<ol>
+<li>biar kamu senyum hari ini</li>
+<li>biar kamu ngerasa spesial</li>
+<li>karena aku sayang kamu</li>
+</ol>
+</div>
+
+<div class="point">
+<b>b. makasi udah mau sama aku 🤍</b>
+<ol>
+<li>udah sabar sama aku</li>
+<li>udah nemenin aku terus</li>
+<li>udah jadi bagian hidup aku</li>
+</ol>
+</div>
+
+<div class="point">
+<b>c. jangan tinggalin aku yaa 🤍</b>
+<ol>
+<li>aku masih butuh kamu</li>
+<li>aku nyaman sama kamu</li>
+<li>aku ga mau kehilangan kamu</li>
+</ol>
+</div>
+
+</div>
+
+<div class="section">
+<h2>Pilihan</h2>
+<button class="stay" onclick="stay()">Masih mau stay sama aku 🤍</button>
+<button class="leave" onclick="leave()">apaa mauu cukup sampai sini ajaa?</button>
+
+<button onclick="unlockSecret()">Buka pesan rahasia</button>
+</div>
+
+<!-- NAVBAR -->
+<div class="bottom-nav">
+    <button onclick="showPage('home')">🏠</button>
+    <button onclick="showPage('game')">🎮</button>
+    <button onclick="showPage('wish')">✨</button>
+</div>
+
+<!-- MUSIC -->
+<button class="music-btn" onclick="toggleMusic()" id="musicBtn">⏸️</button>
+
+
+
+ <section class="middle">
+ <h2>Makasiihh yaa Claree udahhh mau samaa akuu,sebagaii   tanda terimakasiih aku buatinn ini buat kamuuu biar kamuu nambahh bahagiaaa,maaaf yaa cumaa bisa buatin inii kekamuuu lagiaan aku jugaa bingungg 🤍</h2>
+ </section>
+</div>
+
+</div>
+
+
+<div id="game" class="page">
+ <section class="section">
+
+ <h2>Mini Games 🤍</h2>
+
+ <h3>Tangkap Love 🤍</h3>
+ <p>Score: <span id="scoreLove">0</span> / 20</p>
+ <div id="loveGame" class="game-box"></div>
+
+ <h3>Tebak Gambar 🧠</h3>
+ <p>Cari pasangan yang sama 😏</p>
+ <div id="imageGame" class="game-box grid"></div>
+
+ <h3>Tebak Kata 🔤</h3>
+ <p>_ _ _ _ _ (5 huruf)</p>
+ <input id="wordInput">
+ <button onclick="checkWord()">Cek</button>
+ 
+ <div class="bottom-nav">
+    <button onclick="showPage('home')">🏠</button>
+    <button onclick="showPage('game')">🎮</button>
+    <button onclick="showPage('wish')">✨</button>
+</div>
+
+ </section>
+</div>
+<div id="wish" class="page">
+<section class="section">
+
+<h2>Make a Wish 🤍</h2>
+
+<div class="wish-box">
+    <p class="wish-text">Tulis harapan kamu di sini yaa ✨</p>
+
+    <button onclick="sendWish()">Kirim Harapan 💌</button>
+
+    <div id="wishResult" class="wish-result"></div>
+    
+     <div class="bottom-nav">
+    <button onclick="showPage('home')">🏠</button>
+    <button onclick="showPage('game')">🎮</button>
+    <button onclick="showPage('wish')">✨</button>
+</div>
+
+<textarea id="wishInput" placeholder="Tulis harapan kamu..." rows="4"></textarea>
+<div class="wish-extra">
+    <p>"Semoga semua yang kamu harapkan, pelan-pelan jadi kenyataan 🤍"</p>
+    <button onclick="randomWish()">Kasih Harapan Random 😏</button>
+</div>
+
+</div>
+
+</section>
+</div>
+</div>
+
+<script>
+// INTRO + MUSIC
+function startCountdown(){
+    const target = new Date("January 19, 2027 13:00:00").getTime();
+
+    setInterval(()=>{
+        const now = new Date().getTime();
+        const diff = target - now;
+
+        if(diff <= 0){
+            document.getElementById("countdown").innerText = "🎉 Hari ini ulang tahun kamu 🤍";
+            return;
+        }
+
+        const d = Math.floor(diff / (1000*60*60*24));
+        const h = Math.floor((diff / (1000*60*60)) % 24);
+        const m = Math.floor((diff / (1000*60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("countdown").innerText =
+        d + " hari " + h + " jam " + m + " menit " + s + " detik 🤍";
+    },1000);
+}
+
+startCountdown();
+
+function showPage(page){
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    // GANTI WARNA TITLE
+    const title = document.getElementById("headerTitle");
+
+    if(page === "home"){
+        title.classList.remove("light-mode");
+        title.classList.add("dark-mode");
+    }else{
+        title.classList.remove("dark-mode");
+        title.classList.add("light-mode");
+    }
+}
+window.onload=()=>{
+    setTimeout(()=>{
+        document.getElementById("intro").classList.add("hide");
+        let music=document.getElementById("music");
+        music.play().catch(()=>{
+            document.body.addEventListener("click",()=>music.play(),{once:true});
+        });
+    },2000);
+};
+
+// NAV
+function showPage(page){
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+}
+
+// HEART BG
+const hearts=document.querySelector(".hearts");
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="🤍";
+h.style.left=Math.random()*100+"%";
+h.style.fontSize=(10+Math.random()*20)+"px";
+h.style.animationDuration=(3+Math.random()*5)+"s";
+hearts.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},300);
+
+// POPUP
+function popup(msg,wa){
+let o=document.createElement("div");
+o.className="overlay";
+o.innerHTML=`
+<div class="popup">
+<p>${msg}</p><br>
+<button onclick="openWA('${wa}')">Balas ke WA 🤍</button>
+</div>`;
+document.body.appendChild(o);
+}
+
+function bubble(){
+    let b=document.createElement("div");
+    b.className="bubble";
+    let s=Math.random()*20+10;
+    b.style.width=s+"px";
+    b.style.height=s+"px";
+    b.style.left=Math.random()*100+"vw";
+    b.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),6000);
+}
+
+// WA
+function openWA(text){
+    window.location.href="https://wa.me/6285799424208?text="+encodeURIComponent(text);
+}
+
+// POPUP
+function popup(msg,wa){
+    let o=document.createElement("div");
+    o.className="overlay";
+    o.innerHTML=`
+    <div class="popup">
+        <div class="close-btn" onclick="this.parentElement.parentElement.remove()">❌</div>
+        <p>${msg}</p><br>
+        <button class="stay" onclick="openWA('${wa}')">Balas ke WA 🤍</button>
+    </div>`;
+    document.body.appendChild(o);
+}
+
+// BUTTON
+function stay(){
+popup("Maaaciiww udah tetepp milih akuu 🥺🤍 Aku bakal usahaainnn yang terbaik buat kamu, kita jalaninn barenggg yaaaa🤍",
+"Zelll mauu telponn kamuuuuu");
+for(let i=0;i<15;i++) bubble();
+}
+function leave(){
+popup("Kalau itu pilihan kamu okelahh gapapaa, aku hargai 🤍 Makasih untuk semua kenangan yang pernah adaa,love u",
+"emm kayanya kita sampai sini aja yaah aku udah bosen sama kamu");
+for(let i=0;i<10;i++) bubble();
+}
+
+// GAME 1
+let scoreLove=0;
+setInterval(()=>{
+let love=document.createElement("div");
+love.className="love";
+love.innerHTML="🤍";
+love.style.left=Math.random()*90+"%";
+love.style.top=Math.random()*80+"%";
+love.style.fontSize=(20+Math.random()*20)+"px";
+
+love.onclick=()=>{
+scoreLove++;
+document.getElementById("scoreLove").innerText=scoreLove;
+love.remove();
+
+if(scoreLove>=20){
+popup("Gooddd kamu bisa dapett scoree 20 artinyaa kamu sama aku terusss yaaa",
+"Iyaaa aku sama kamu teruss kooo");
+}
+};
+
+document.getElementById("loveGame").appendChild(love);
+setTimeout(()=>love.remove(),2000);
+},800);
+
+// GAME 2
+function loadImageGame(){
+let box=document.getElementById("imageGame");
+box.innerHTML="";
+["🤍","🤍","🤍","💔","💔","💔"].sort(()=>Math.random()-0.5)
+.forEach(e=>{
+let b=document.createElement("span");
+b.className="img-btn";
+b.innerHTML=e;
+b.onclick=()=>{
+if(e==="🤍"){
+popup("Okeey benerr semuaa,Yeeyyy",
+"Yeeeyyy");
+}else{
+popup("Yaahh Salahhh,coba lagii dongg",
+"Kuuu cobaa lagiiii");
+}
+};
+box.appendChild(b);
+});
+}
+const emojis = ["🚙","🚃","🗿","🗺️"];
+let cards = [...emojis, ...emojis]; // jadi 2 masing"
+let firstCard = null;
+let secondCard = null;
+let lock = false;
+
+function startMemoryGame(){
+    const game = document.getElementById("imageGame");
+    game.innerHTML="";
+
+    // shuffle
+    cards.sort(()=>Math.random()-0.5);
+
+    cards.forEach((emoji)=>{
+        const card = document.createElement("div");
+        card.className="card";
+        card.dataset.value = emoji;
+        card.innerHTML="❓";
+
+        card.onclick = () => {
+            if(lock || card.classList.contains("flip")) return;
+
+            card.classList.add("flip");
+            card.innerHTML = emoji;
+
+            if(!firstCard){
+                firstCard = card;
+            }else{
+                secondCard = card;
+                lock = true;
+
+                setTimeout(()=>{
+                    if(firstCard.dataset.value === secondCard.dataset.value){
+                        firstCard = null;
+                        secondCard = null;
+                        lock = false;
+
+                        // cek menang
+                        if(document.querySelectorAll(".card.flip").length === cards.length){
+                            popup(
+                                "Yeeyyy Benerrrr",
+                                "Yeeyy akuu bisaa di mini gamee tebakk gambarrr"
+                            );
+                        }
+
+                    }else{
+                      
+                        document.querySelectorAll(".card").forEach(c=>{
+                            c.classList.remove("flip");
+                            c.innerHTML="❓";
+                        });
+
+                        firstCard = null;
+                        secondCard = null;
+                        lock = false;
+                    }
+                },600);
+            }
+        };
+
+        game.appendChild(card);
+    });
+}
+
+startMemoryGame();
+
+// GAME 3
+function checkWord(){
+let val=document.getElementById("wordInput").value.toUpperCase();
+if(val==="REZEL"){
+popup("Yee bener 🤍 kamu inget akuu terus yaaa",
+"Nggaa bakall ku lupainn");
+}else{
+popup("Yaahh masih salah coba lagi yaa ",
+"Kasii clue donggg");
+}
+}
+
+// WISH
+function sendWish(){
+    let val = document.getElementById("wishInput").value;
+    let result = document.getElementById("wishResult");
+
+    if(val.trim() == ""){
+        result.innerText = "Isi dulu dong 🤍";
+        return;
+    }
+
+    result.innerHTML = `
+    💌 Harapan kamu:
+    <br><br>
+    <i>"${val}"</i>
+    <br><br>
+    Aamiin 🤍 semoga terwujud yaa
+    `;
+let waText = "Tulis Harapanmu untuk kedepan yaaa: " + val;
+
+    popup(
+        "Dia punya harapan nih 🤍 semoga kita bisa wujudin bareng yaa",
+        waText
+    );
+
+    for(let i=0;i<12;i++) bubble();
+
+    document.getElementById("wishInput").value = "";
+}
+
+const music = document.getElementById("music");
+const btn = document.getElementById("musicBtn");
+
+// TOGGLE PLAY / PAUSE
+function toggleMusic(){
+    if(music.paused){
+        music.play();
+        btn.innerText = "⏸️ Pause Music";
+    }else{
+        music.pause();
+        btn.innerText = "▶️ Play Music";
+    }
+}
+
+document.addEventListener("visibilitychange", () => {
+    if(document.hidden){
+        music.pause();
+        btn.innerText = "▶️ Play Music";
+    }
+});
+
+function toggleMusic(){
+    if(music.paused){
+        music.volume = 0;
+        music.play();
+
+        let v = 0;
+        let fade = setInterval(()=>{
+            if(v < 1){
+                v += 0.1;
+                music.volume = v;
+            }else clearInterval(fade);
+        },100);
+
+    }else{
+        fadeOut();
+    }
+}
+
+document.addEventListener("click", (e)=>{
+    let love=document.createElement("div");
+    love.innerHTML="🤍";
+    love.style.position="fixed";
+    love.style.left=e.clientX+"px";
+    love.style.top=e.clientY+"px";
+    love.style.animation="floatUp 1s forwards";
+
+    document.body.appendChild(love);
+    setTimeout(()=>love.remove(),1000);
+});
+
+function fadeOut(){
+    let vol = music.volume;
+    let fade = setInterval(()=>{
+        if(vol > 0.1){
+            vol -= 0.1;
+            music.volume = vol;
+        }else{
+            music.pause();
+            music.volume = 1;
+            clearInterval(fade);
+        }
+    },100);
+}
+function unlockSecret(){
+    popup(
+    "sebenernyaaa aku buaatt ini karena aku nggaa mau kehilangan kamuuuu🤍",
+    "aku juga gamau traumaa lagi kayaa duluuuu 🤍"
+    );
+}
+
+function randomWish(){
+    const list = [
+        "semoga kita bareng truss yaa 🤍",
+        "semoga kitaa bisa jadian cepet yaaa",
+        "semoga masa depan kitaa nantii bisaa terwujudd 1 per 1"
+    ];
+
+    let random = list[Math.floor(Math.random()*list.length)];
+    document.getElementById("wishInput").value = random;
+}
+</script>
+
+</body>
+</html>
